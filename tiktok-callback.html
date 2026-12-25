@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TikTok authorization · Tarih Shorts</title>
+<style>
+ body{margin:0;font-family:Georgia,serif;background:#0d0f14;color:#ece2cd;line-height:1.6}
+ main{max-width:720px;margin:0 auto;padding:48px 24px} h1,h2{color:#f5d68c} a{color:#f5d68c} code{background:#1b1f29;padding:2px 6px;border-radius:4px;word-break:break-all}
+</style>
+</head>
+<body><main>
+<h1 id="h">TikTok authorization</h1>
+<p id="ok">…</p>
+<p><code id="c">…</code></p>
+<p><a href="tiktok.html">Back to Connect TikTok</a></p>
+<script>
+var p=new URLSearchParams(location.search),code=p.get("code"),err=p.get("error_description")||p.get("error");
+if(code){document.getElementById("h").textContent="TikTok connected";document.getElementById("ok").textContent="Authorization finished. Your TikTok account is now connected to Tarih Shorts. Authorization code (valid for a short time only):";document.getElementById("c").textContent=code}
+else{document.getElementById("h").textContent="TikTok not connected yet";document.getElementById("ok").textContent=err?("TikTok returned an error: "+err):"No authorization code was received. Please start again with the Connect TikTok button.";document.getElementById("c").textContent=err||"no code in URL"}
+</script>
+</main></body></html>

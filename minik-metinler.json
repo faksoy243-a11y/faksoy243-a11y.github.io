@@ -1,0 +1,51 @@
+[
+ {
+  "id": "2026-12-04_01-gag-bogulma",
+  "gun": "2026-12-04",
+  "baslik": "Öğürme mi boğulma mı? NHS ne diyor",
+  "metin": "Boğulma ile öğürme aynı şey değil ve ek gıdaya başlarken bunu bilmek işe yarıyor. Kısaca, ikisini ayırt etmek ebeveyne rahatlık verebilir. NHS, bebeğin katı gıdaya geçerken öğürebileceğini belirtiyor. Çünkü bebek, bir seferde ne kadar yiyeceği çiğneyip yutabileceğini yeni öğreniyor. Öğürürken gözler sulanabilir, bebek dilini öne doğru itebilir. NHS ayrıca bebek yemek yerken her zaman yanında kalmanızı öneriyor.",
+  "sure": 24
+ },
+ {
+  "id": "2026-12-05_01-hazir-isaretleri",
+  "gun": "2026-12-05",
+  "baslik": "Ek gıdaya hazır mı? 3 işaret",
+  "metin": "Bebeğinizin ek gıdaya hazır olup olmadığını gösteren üç net işaret var. Tek bir işarete değil, birlikte görülmelerine bakılıyor. NHS'e göre bu işaretler altıncı ay civarında birlikte görülür. Bebek oturabilir ve başını dik tutabilir. Gözlerini, ellerini ve ağzını koordine ederek yiyeceği tutup kendi ağzına götürebilir. Ayrıca yiyeceği yutar, geri tükürmez. Yumruk çiğnemek ya da gece daha çok uyanmak ise hazır olma işareti sayılmıyor.",
+  "sure": 26
+ },
+ {
+  "id": "2026-12-06_01-on-deneme",
+  "gun": "2026-12-06",
+  "baslik": "Bebek yemeği reddederse: NHS ne diyor",
+  "metin": "Bebeğiniz yeni bir yiyeceği reddetti. Bu çoğu zaman ilk denemede olur. NHS'e göre bebeğin yeni yiyecek, tat ve dokulara alışması on deneme ya da daha fazlasını alabilir. Bu yüzden sabırlı olmak ve reddettiği yiyecekleri de sunmaya devam etmek öneriliyor. Yani ilk reddetme, o yiyeceğin sonu demek değil. Bazı günler daha çok, bazı günler daha az yemesi de bu sürecin parçası.",
+  "sure": 25
+ },
+ {
+  "id": "2026-12-07_01-tuz-seker",
+  "gun": "2026-12-07",
+  "baslik": "Bebek yemeğine tuz ve şeker? NHS",
+  "metin": "Bebeğin yemeğine tuz ve şeker eklemeyin. NHS'in ek gıda sayfasındaki en net önerilerden biri bu. NHS bunu açıkça öneriyor, yemeğe de pişirme suyuna da eklenmemeli. Et suyu tableti ve hazır sos da yüksek tuz içerdiği için listede. Sayfa nedenini de veriyor: tuz böbrekler için iyi değil, şeker ise diş çürüğüne yol açabiliyor.",
+  "sure": 22
+ },
+ {
+  "id": "2026-12-08_01-uzum-dorde",
+  "gun": "2026-12-08",
+  "baslik": "Bebeğe üzüm nasıl verilir? NHS",
+  "metin": "Üzüm tek parça verilmez. Bir güvenlik kuralı. Boyut, bu öneride en önemli ayrıntı. NHS, üzüm ve kiraz domates gibi küçük yuvarlak yiyeceklerin dört küçük parçaya, yani çeyreklere kesilmesini öneriyor. Sert yiyeceklerden, örneğin bütün fındık ya da çiğ havuç ve elmadan da kaçınılması öneriliyor. Sayfa ayrıca bebek yemek yerken her zaman yanında kalmayı hatırlatıyor.",
+  "sure": 22
+ },
+ {
+  "id": "2026-12-09_01-inek-sutu",
+  "gun": "2026-12-09",
+  "baslik": "Bebeğe inek sütü ne zaman? NHS",
+  "metin": "İnek sütüyle ilgili bir ay kuralı var. Ay sayısını bilmek, bu konuda işinizi kolaylaştırır. NHS, inek sütünün yemeklerde kullanılabileceğini ama bebek on iki aylık olana kadar ana içecek olarak verilmemesi gerektiğini belirtiyor. Sayfadaki gerekçe şu: inek sütü, bebeğin ihtiyaç duyduğu besin dengesini karşılamıyor. Bu dönemde ana içecek anne sütü ya da bebek maması olarak önerilmeye devam ediyor.",
+  "sure": 24
+ },
+ {
+  "id": "2026-12-10_01-findik-bes-yas",
+  "gun": "2026-12-10",
+  "baslik": "Bütün fındık kaç yaşından önce verilmez?",
+  "metin": "Beş yaş. Bütün fındık için NHS'in verdiği sınır bu. NHS, beş yaşından küçük çocuklara bütün fındık verilmemesini öneriyor. Sayfada nedenin boğulma riski olduğu belirtiliyor. Fıstık ezmesi gibi ezmeler ise ek gıdaya başlandığında, ekmeğe sürülerek verilebiliyor, tek başına değil. Aynı sayfada ek gıda güvenliğiyle ilgili başka öneriler de var.",
+  "sure": 20
+ }
+]
