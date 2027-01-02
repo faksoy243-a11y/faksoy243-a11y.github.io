@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Connect TikTok · Tarih Shorts</title>
+<style>
+ body{margin:0;font-family:Georgia,serif;background:#0d0f14;color:#ece2cd;line-height:1.6}
+ main{max-width:720px;margin:0 auto;padding:48px 24px} h1,h2{color:#f5d68c} a{color:#f5d68c} code{background:#1b1f29;padding:2px 6px;border-radius:4px;word-break:break-all}
+</style>
+</head>
+<body><main>
+<h1>Tarih Shorts – Connect TikTok</h1>
+<p>Tarih Shorts is the owner's private publishing tool for the YouTube channel
+<a href="https://www.youtube.com/@donumnoktalaritarih">Tarihin Dönüm Noktaları</a>.
+It publishes the owner's own short history videos to the owner's own TikTok account using TikTok Login Kit and the Content Posting API.</p>
+<h2>How it works</h2>
+<ol>
+<li>The owner presses <b>Connect TikTok</b> below and approves access on TikTok's authorization page (Login Kit, <code>user.info.basic</code>, <code>video.publish</code>).</li>
+<li>TikTok returns the owner to this site, which confirms the connection.</li>
+<li>The owner's server then uploads finished videos with the Content Posting API (Direct Post) to the connected account.</li>
+</ol>
+<p><a id="bag" style="display:inline-block;background:#fe2c55;color:#fff;padding:12px 22px;border-radius:8px;text-decoration:none;font-family:sans-serif;font-weight:bold" href="#">Connect TikTok</a></p>
+<p><small>Only the account owner uses this tool. <a href="tiktok-privacy.html">Privacy Policy</a> · <a href="tiktok-terms.html">Terms of Service</a></small></p>
+<script>
+var q=new URLSearchParams(location.search),key=q.get("client_key")||"sbawzzmwtoouqftnhi";
+var u="https://www.tiktok.com/v2/auth/authorize/?client_key="+encodeURIComponent(key)+"&scope="+encodeURIComponent("user.info.basic,video.publish")+"&response_type=code&redirect_uri="+encodeURIComponent("https://faksoy243-a11y.github.io/tiktok-callback.html")+"&state=tarih";
+document.getElementById("bag").href=u;
+</script>
+</main></body></html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Minik Adımlar · Ses Kaydı</title>
+<style>
+ :root{--nane:#3f9a8d;--seftali:#f29b7b;--koyu:#34444e}
+ *{box-sizing:border-box} body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:#fdf3ec;color:var(--koyu)}
+ header{padding:16px 20px;background:var(--nane);color:#fff;font-weight:700;font-size:20px}
+ main{max-width:760px;margin:0 auto;padding:16px}
+ .kart{background:#fff;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0001;cursor:pointer}
+ .kart small{color:#7a8b94}.ok{color:var(--nane);font-weight:700}
+ button{font-size:18px;border:0;border-radius:14px;padding:14px 20px;margin:6px 6px 6px 0;background:var(--nane);color:#fff;font-weight:700}
+ button.ikincil{background:#cfe8e4;color:var(--koyu)} button.kirmizi{background:#d9534f} button:disabled{opacity:.4}
+ #prompter{background:#1d2a31;color:#fff;border-radius:16px;padding:22px;height:46vh;overflow:hidden;position:relative;font-size:30px;line-height:1.55}
+ #prompter div{position:absolute;left:22px;right:22px;top:46%;transition:none;white-space:pre-wrap}
+ #sayac{position:absolute;top:10px;right:16px;font-size:44px;color:var(--seftali);font-weight:800}
+ #seviye{height:10px;background:#cfe8e4;border-radius:6px;overflow:hidden;margin:10px 0}#seviye i{display:block;height:100%;width:0;background:var(--nane)}
+ .ipucu{font-size:14px;color:#6b7c85;line-height:1.5} textarea{display:none}
+</style></head><body>
+<header>Minik Adımlar · Ses Kaydı</header>
+<main>
+ <div id="liste"></div>
+ <div id="kayit" style="display:none">
+  <button class="ikincil" onclick="geri()">← Listeye dön</button>
+  <h3 id="baslik"></h3>
+  <div id="prompter"><span id="sayac"></span><div id="metin"></div></div>
+  <div id="seviye"><i></i></div>
+  <div>
+   <button id="bKayit" onclick="basla()">● Kaydı başlat</button>
+   <button id="bDur" class="kirmizi" onclick="bitir()" disabled>■ Bitir</button>
+   <label class="ipucu">Okuma hızı <input id="hiz" type="range" min="20" max="140" value="60"></label>
+  </div>
+  <audio id="oynat" controls style="width:100%;margin-top:10px;display:none"></audio>
+  <div id="sonrasi" style="display:none">
+   <button onclick="paylas()">Telegram'a gönder / Kaydet</button>
+   <button class="ikincil" onclick="basla()">Yeniden kaydet</button>
+  </div>
+  <p class="ipucu">İpuçları: sessiz bir oda seç, telefonu ağzından bir karış uzakta tut, kulaklıklı mikrofon varsa onu kullan.
+  Yavaş, sakin ve gülümseyerek oku; hata yaparsan durma, cümleyi baştan söyle, ben sunucuda temizlerim.</p>
+ </div>
+</main>
+<script>
+let veri=[],sec=null,mr=null,parcalar=[],akis=null,blob=null,ext="webm",raf=0,kaydediliyor=false;
+const $=i=>document.getElementById(i);
+fetch("minik-metinler.json?t="+Date.now()).then(r=>r.json()).then(d=>{veri=d;listele()}).catch(()=>$("liste").innerHTML="<p>Metin listesi yüklenemedi.</p>");
+function listele(){const k=JSON.parse(localStorage.getItem("kaydedilen")||"{}");
+ $("liste").innerHTML=veri.length?veri.map((v,i)=>`<div class="kart" onclick="ac(${i})"><b>${v.baslik}</b><br><small>${v.gun} · ~${v.sure} sn · ${k[v.id]?'<span class=ok>✓ kaydedildi</span>':'bekliyor'}</small></div>`).join(""):"<p>Şu an kaydedilecek metin yok.</p>";}
+function ac(i){sec=veri[i];$("liste").style.display="none";$("kayit").style.display="block";$("baslik").textContent=sec.baslik;$("metin").textContent=sec.metin;$("metin").style.top="46%";$("oynat").style.display="none";$("sonrasi").style.display="none"}
+function geri(){$("kayit").style.display="none";$("liste").style.display="block";listele()}
+async function basla(){
+ try{akis=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}})}catch(e){alert("Mikrofon izni gerekiyor.");return}
+ const ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();ac.createMediaStreamSource(akis).connect(an);const buf=new Uint8Array(an.frequencyBinCount);
+ const olc=()=>{an.getByteTimeDomainData(buf);let m=0;buf.forEach(b=>m=Math.max(m,Math.abs(b-128)));$("seviye").firstChild.style.width=Math.min(100,m*1.6)+"%";raf=requestAnimationFrame(olc)};olc();
+ $("bKayit").disabled=true;$("oynat").style.display="none";$("sonrasi").style.display="none";$("metin").style.top="46%";
+ for(let s=3;s>0;s--){$("sayac").textContent=s;await new Promise(r=>setTimeout(r,900))}$("sayac").textContent="";
+ const tip=MediaRecorder.isTypeSupported("audio/mp4")?"audio/mp4":(MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?"audio/webm;codecs=opus":"");
+ ext=tip.includes("mp4")?"m4a":"webm";parcalar=[];mr=new MediaRecorder(akis,tip?{mimeType:tip}:{});
+ mr.ondataavailable=e=>parcalar.push(e.data);
+ mr.onstop=()=>{blob=new Blob(parcalar,{type:mr.mimeType});$("oynat").src=URL.createObjectURL(blob);$("oynat").style.display="block";$("sonrasi").style.display="block";akis.getTracks().forEach(t=>t.stop());cancelAnimationFrame(raf);$("bKayit").disabled=false;$("bDur").disabled=true;kaydediliyor=false};
+ mr.start();kaydediliyor=true;$("bDur").disabled=false;kaydir()}
+function kaydir(){let y=46,son=performance.now();const adim=t=>{if(!kaydediliyor)return;const dt=(t-son)/1000;son=t;y-=dt*(+$("hiz").value)/40;$("metin").style.top=y+"%";requestAnimationFrame(adim)};requestAnimationFrame(adim)}
+function bitir(){if(mr&&mr.state!=="inactive")mr.stop()}
+async function paylas(){const ad=sec.id+"."+ext,f=new File([blob],ad,{type:blob.type});
+ const k=JSON.parse(localStorage.getItem("kaydedilen")||"{}");k[sec.id]=1;localStorage.setItem("kaydedilen",JSON.stringify(k));
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:ad});return}catch(e){}}
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=ad;a.click();alert("Dosya indirildi: "+ad+"\nTelegram'da Minik Adımlar ses botuna sürükleyip gönder (dosya adını değiştirme).")}
+</script></body></html>
